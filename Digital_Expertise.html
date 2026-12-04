@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -46,7 +46,7 @@
             }
         }
     </script>
-    
+
     <style>
         body {
             font-family: 'Montserrat', sans-serif;
@@ -55,11 +55,11 @@
             overflow-x: hidden;
             padding-top: 80px;
         }
-        
+
         .font-body {
             font-family: 'Open Sans', sans-serif;
         }
-        
+
         .text-pink {
             color: #e6007e;
         }
@@ -75,7 +75,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -87,90 +87,236 @@
             border-radius: 4px;
         }
 
-        /* ── HEADER STYLES ── */
-        .header-glass {
+        /* ===== PREMIUM HEADER STYLES (from Client Experience) ===== */
+        .premium-header {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            z-index: 50;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: box-shadow 0.3s, background 0.3s;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            right: 0;
+            z-index: 1000;
+            background: #ffffff;
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(35, 30, 31, 0.06);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 0 28px;
+            box-shadow: 0 1px 4px rgba(35, 30, 31, 0.02);
         }
-        .header-glass.scrolled {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        .premium-header.scrolled {
             background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 32px rgba(35, 30, 31, 0.06);
         }
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .logo-wrap img { display: block; }
 
-        .nav-link-new {
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            border-radius: 0.5rem;
-            transition: all 0.3s ease;
-            display: inline-block;
-            cursor: pointer;
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .nav-link-new:hover {
-            color: #e6007e;
-            background-color: #fdf2f8;
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
         }
-
-        .dropdown-menu-custom {
+        .nav-list > li { position: relative; }
+        .nav-list > li > a {
+            display: block;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(35, 30, 31, 0.70);
+            border-radius: 8px;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.2px;
+            position: relative;
+            text-decoration: none;
+        }
+        .nav-list > li > a:hover,
+        .nav-list > li > a.active {
+            color: #231e1f;
+            background: rgba(237, 0, 142, 0.06);
+        }
+        .nav-list > li > a.active::after {
+            content: '';
             position: absolute;
-            top: 100%;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(135deg, #ed008e 0%, #b0006a 100%);
+            border-radius: 2px;
+        }
+        .nav-list .dropdown { position: relative; }
+        .nav-list .dropdown > a {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-list .dropdown > a .chevron-icon {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
             left: 0;
-            margin-top: 0.5rem;
-            width: 200px;
-            background: white;
-            border-radius: 0.75rem;
-            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.15);
-            border: 1px solid #f3f4f6;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-radius: 8px;
+            padding: 8px 0;
+            border: 1px solid rgba(35, 30, 31, 0.06);
+            box-shadow: 0 24px 64px rgba(35, 30, 31, 0.14);
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-8px) scale(0.96);
-            transition: all 0.25s ease;
-            transform-origin: top left;
-            z-index: 60;
+            transform: translateY(8px) scale(0.98);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
         }
-        .group:hover .dropdown-menu-custom {
+        .dropdown:hover .dropdown-menu,
+        .dropdown.open .dropdown-menu {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
-        .dropdown-menu-custom a {
+        .dropdown:hover > a .chevron-icon,
+        .dropdown.open > a .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .dropdown-menu a {
             display: block;
-            padding: 0.75rem 1.25rem;
-            font-size: 0.875rem;
-            color: #374151;
-            transition: background 0.2s, color 0.2s;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(35, 30, 31, 0.70);
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            text-decoration: none;
         }
-        .dropdown-menu-custom a:hover {
-            background: #fdf2f8;
-            color: #e6007e;
+        .dropdown-menu a:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #231e1f;
+            border-left-color: #ed008e;
         }
-
-        .btn-primary-pink {
+        .btn-cta {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.75rem;
-            background: linear-gradient(135deg, #e6007e, #ff1493);
-            color: white;
-            font-weight: 700;
-            font-size: 0.875rem;
-            border-radius: 9999px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 14px rgba(230, 0, 126, 0.3);
+            gap: 8px;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #ed008e 0%, #b0006a 100%);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 20px rgba(237, 0, 142, 0.25);
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
         }
-        .btn-primary-pink:hover {
+        .btn-cta:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(230, 0, 126, 0.4);
-            color: white;
+            box-shadow: 0 8px 32px rgba(237, 0, 142, 0.35);
+            color: #ffffff;
+        }
+        .btn-cta svg { width: 14px; height: 14px; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: #231e1f;
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===== MOBILE MENU PANEL (premium) ===== */
+        .mobile-menu-panel-premium {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        .mobile-menu-panel-premium.open { transform: translateX(0); }
+        .mobile-menu-panel-premium .mobile-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #231e1f;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .mobile-menu-panel-premium .mobile-link:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #ed008e;
+            padding-left: 1.2rem;
+        }
+        .mobile-menu-panel-premium .mobile-dropdown-title {
+            font-weight: 700;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+        .mobile-menu-panel-premium .mobile-dropdown-items { padding-left: 1rem; }
+        .mobile-menu-panel-premium .mobile-dropdown-items a {
+            font-weight: 400;
+            font-size: 0.95rem;
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            color: #231e1f;
+            text-decoration: none;
+        }
+        .mobile-menu-panel-premium .mobile-dropdown-items a:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #ed008e;
         }
 
         /* ── HERO ── */
@@ -260,6 +406,7 @@
             gap: 0.6rem;
             flex-wrap: wrap;
             justify-content: center;
+            list-style: none;
         }
         .premium-tabs .nav-tabs .nav-link {
             border: none;
@@ -274,6 +421,8 @@
             letter-spacing: 0.04em;
             font-family: 'Montserrat', sans-serif;
             cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
         }
         .premium-tabs .nav-tabs .nav-link.active,
         .premium-tabs .nav-tabs .nav-link:hover {
@@ -578,101 +727,79 @@
             .gallery-item img { height: 70px; }
         }
 
-        /* Mobile menu */
-        .mobile-menu-panel {
-            position: fixed;
-            inset: 0;
-            background: white;
-            z-index: 60;
-            transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            overflow-y: auto;
-        }
-        .mobile-menu-panel.open { transform: translateX(0); }
-        .mobile-menu-panel a {
-            display: block;
-            padding: 0.75rem 1rem;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #231e1f;
-            border-radius: 0.5rem;
-            transition: all 0.2s;
-        }
-        .mobile-menu-panel a:hover {
-            background: rgba(230, 0, 126, 0.06);
-            color: #e6007e;
-            padding-left: 1.2rem;
-        }
-
         /* ===== BACK TO TOP BUTTON ===== */
         .back-to-top {
-            position: fixed; bottom: 32px; right: 32px;
-            width: 52px; height: 52px; border-radius: 50%;
-            background: linear-gradient(135deg, #e6007e 0%, #b0006a 100%);
-            color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; z-index: 70;
-            opacity: 0; visibility: hidden; transform: translateY(20px);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow: 0 8px 24px rgba(230, 0, 126, 0.35);
-        }
-        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-        .back-to-top:hover {
-            transform: translateY(-4px) scale(1.06);
-            box-shadow: 0 14px 32px rgba(230, 0, 126, 0.45);
-        }
-        .back-to-top:active { transform: translateY(-1px) scale(0.98); }
-        .back-to-top svg { width: 22px; height: 22px; transition: transform 0.3s ease; }
-        .back-to-top:hover svg { transform: translateY(-2px); }
-
-        /* ===== SCROLL PROGRESS RING ===== */
-        .progress-ring {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 68px;
-            height: 68px;
-            z-index: 71;
-            pointer-events: none;
+            bottom: 32px;
+            right: 32px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6007e 0%, #b0006a 100%);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 70;
             opacity: 0;
             visibility: hidden;
             transform: translateY(20px);
-            transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        visibility 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            filter: drop-shadow(0 4px 12px rgba(230, 0, 126, 0.18));
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 24px rgba(230, 0, 126, 0.35);
+            padding: 0;
+            overflow: hidden;
         }
-        .progress-ring.visible {
+        .back-to-top.visible {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
-        .progress-ring svg {
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 14px 32px rgba(230, 0, 126, 0.45);
+        }
+        .back-to-top:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btb-ring {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             display: block;
             transform: rotate(-90deg);
-            overflow: visible;
+            pointer-events: none;
         }
-        .progress-ring .ring-track {
+        .btb-ring-track {
             fill: none;
-            stroke: rgba(230, 0, 126, 0.16);
-            stroke-width: 4;
+            stroke: rgba(255, 255, 255, 0.25);
+            stroke-width: 3;
         }
-        .progress-ring .ring-bar {
+        .btb-ring-progress {
             fill: none;
-            stroke: url(#ringGradient);
-            stroke-width: 4;
+            stroke: #ffffff;
+            stroke-width: 3;
             stroke-linecap: round;
-            stroke-dasharray: 188.5;
-            stroke-dashoffset: 188.5;
+            stroke-dasharray: 131.95;
+            stroke-dashoffset: 131.95;
+            transition: stroke-dashoffset 0.15s linear;
         }
 
-        /* Hide ring & button while the mobile menu is open */
-        body.menu-open .progress-ring,
+        .btb-arrow {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        .back-to-top:hover .btb-arrow {
+            transform: translateY(-2px);
+        }
+
+        /* Hide button (with integrated ring) while mobile menu is open */
         body.menu-open .back-to-top {
             opacity: 0 !important;
             visibility: hidden !important;
@@ -680,121 +807,131 @@
         }
 
         @media (max-width: 768px) {
-            .back-to-top { bottom: 24px; right: 20px; width: 46px; height: 46px; }
-            .back-to-top svg { width: 18px; height: 18px; }
-            .progress-ring { bottom: 17px; right: 13px; width: 60px; height: 60px; }
+            .back-to-top {
+                bottom: 24px;
+                right: 20px;
+                width: 46px;
+                height: 46px;
+            }
+            .btb-arrow {
+                width: 20px;
+                height: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .back-to-top {
+                width: 42px;
+                height: 42px;
+            }
+            .btb-arrow {
+                width: 18px;
+                height: 18px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header class="header-glass" id="mainHeader">
-        <div class="max-w-7xl mx-auto px-4 md:px-6">
-            <div class="flex justify-between items-center h-20">
+    <!-- ===== PREMIUM HEADER (from Client Experience) ===== -->
+    <header class="premium-header" id="premiumHeader">
+        <div class="header-inner">
+            <!-- Logo -->
+            <a href="Home.html" class="logo-wrap">
+                <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-10 w-auto" style="height:2.75rem;width:auto;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Inter%22%3EO%3C/text%3E%3C/svg%3E'">
+            </a>
 
-                <a href="Home.html" class="flex items-center gap-3 group">
-                    <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-10 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23e6007e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Inter%22%3EO%3C/text%3E%3C/svg%3E'">
-                    <span class="font-black text-xl text-[#231e1f] tracking-tight hidden sm:inline"></span>
-                </a>
-
-                <!-- Desktop Nav -->
-                <div class="hidden lg:flex items-center gap-0.5">
-                    <a href="Home.html" class="nav-link-new">Home</a>
-                    <a href="About.html" class="nav-link-new">About</a>
-                    <a href="Our_Work.html" class="nav-link-new">Our Work</a>
-                    <a href="Client_Experience.html" class="nav-link-new">Client Experience</a>
-
-                    <div class="relative group">
-                        <button class="nav-link-new flex items-center gap-1">
+            <!-- Navigation -->
+            <nav class="nav-wrap">
+                <ul class="nav-list" id="navList">
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Our_Work.html">Our Work</a></li>
+                    <li><a href="Client_Experience.html">Client Experience</a></li>
+                    <li class="dropdown">
+                        <a href="#">
                             Case Studies
-                            <svg class="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="dropdown-menu-custom">
+                            <svg class="chevron-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        </a>
+                        <div class="dropdown-menu">
                             <a href="Adv_Case_Studies.html">Advertising</a>
                             <a href="Digital_Case_Studies.html">Digital</a>
                             <a href="Consulting_Case_Studies.html">Consulting</a>
                         </div>
-                    </div>
-
-                    <div class="relative group">
-                        <button class="nav-link-new flex items-center gap-1">
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="active">
                             Expertise
-                            <svg class="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="dropdown-menu-custom">
+                            <svg class="chevron-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        </a>
+                        <div class="dropdown-menu">
                             <a href="Advertising_Expertise.html">Advertising</a>
-                            <a href="Digital_Expertise.html" class="text-pink">Digital</a>
+                            <a href="Digital_Expertise.html">Digital</a>
                             <a href="Consulting_Expertise.html">Consulting</a>
                         </div>
-                    </div>
+                    </li>
+                    <li><a href="Staff_News.html">Staff News</a></li>
+                    <li><a href="Exploring_Boundless_Horizons.html">Blog</a></li>
+                    <li><a href="Archive_Gallery.html">Archives</a></li>
+                </ul>
 
-                    <a href="Staff_News.html" class="nav-link-new">Staff News</a>
-                    <a href="Exploring_Boundless_Horizons.html" class="nav-link-new">Blog</a>
-                    <a href="Archive_Gallery.html" class="nav-link-new">Archives</a>
-                </div>
+                <a href="Contact_Us.html" class="btn-cta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Contact
+                </a>
 
-                <div class="hidden lg:block">
-                    <a href="Contact_Us.html" class="btn-primary-pink">
-                        <span>Contact</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                    </a>
-                </div>
-
-                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" id="menuBtn" aria-label="Toggle menu">
-                    <div class="w-6 h-6 flex flex-col justify-center items-center gap-1.5">
-                        <span class="w-6 h-0.5 bg-gray-700 transition-all duration-300 menu-line-1"></span>
-                        <span class="w-6 h-0.5 bg-gray-700 transition-all duration-300 menu-line-2"></span>
-                        <span class="w-4 h-0.5 bg-gray-700 transition-all duration-300 menu-line-3 ml-auto"></span>
-                    </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <!-- ===== MOBILE MENU ===== -->
-    <div class="mobile-menu-panel lg:hidden" id="mobileMenu">
-        <div class="flex flex-col h-full">
-            <div class="flex justify-between items-center p-6 border-b border-gray-100">
-                <a href="index.html" class="flex items-center gap-3">
-                    <img src="assets/images/obrian-transparent-logo-4461219.webp" alt="O'Brian Group" style="height: 40px;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23e6007e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
-                    <span class="font-black text-xl text-gray-900">O'BRIAN</span>
-                </a>
-                <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" id="closeMenu" aria-label="Close menu">
-                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="flex-1 overflow-y-auto py-6 px-6 space-y-1">
-                <a href="Home.html">Home</a>
-                <a href="About.html">About</a>
-                <a href="Our_Work.html">Our Work</a>
-                <a href="Client_Experience.html">Client Experience</a>
-                <a href="#" onclick="toggleAccordion('case-studies-mob')">Case Studies</a>
-                <div id="case-studies-mob" class="hidden pl-4 space-y-1">
-                    <a href="Adv_Case_Studies.html" class="text-sm font-normal">Advertising</a>
-                    <a href="Digital_Case_Studies.html" class="text-sm font-normal">Digital</a>
-                    <a href="Consulting_Case_Studies.html" class="text-sm font-normal">Consulting</a>
+    <!-- ===== MOBILE MENU PANEL (premium) ===== -->
+    <div class="mobile-menu-panel-premium" id="mobileMenu">
+        <div class="flex justify-between items-center p-4 border-b border-gray-100">
+            <a href="Home.html" class="flex items-center gap-3">
+                <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-8 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
+                <span class="font-black text-xl text-[#231e1f]">O'BRIAN</span>
+            </a>
+            <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" id="closeMenu" aria-label="Close menu">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+            <div class="space-y-1">
+                <a href="Home.html" class="mobile-link">Home</a>
+                <a href="About.html" class="mobile-link">About</a>
+                <a href="Our_Work.html" class="mobile-link">Our Work</a>
+                <a href="Client_Experience.html" class="mobile-link">Client Experience</a>
+
+                <div class="mobile-dropdown-title">Case Studies</div>
+                <div class="mobile-dropdown-items">
+                    <a href="Adv_Case_Studies.html">Advertising</a>
+                    <a href="Digital_Case_Studies.html">Digital</a>
+                    <a href="Consulting_Case_Studies.html">Consulting</a>
                 </div>
-                <a href="#" onclick="toggleAccordion('expertise-mob')">Our Expertise</a>
-                <div id="expertise-mob" class="hidden pl-4 space-y-1">
-                    <a href="Advertising_Expertise.html" class="text-sm font-normal">Advertising</a>
-                    <a href="Digital_Expertise.html" class="text-sm font-normal text-pink">Digital</a>
-                    <a href="Consulting_Expertise.html" class="text-sm font-normal">Consulting</a>
+
+                <div class="mobile-dropdown-title">Expertise</div>
+                <div class="mobile-dropdown-items">
+                    <a href="Advertising_Expertise.html">Advertising</a>
+                    <a href="Digital_Expertise.html" style="color:#ed008e; font-weight:700;">Digital</a>
+                    <a href="Consulting_Expertise.html">Consulting</a>
                 </div>
-                <a href="Staff_News.html">Staff News</a>
-                <a href="Exploring_Boundless_Horizons.html">Blog</a>
-                <a href="Archives.html">Archives</a>
+
+                <a href="Staff_News.html" class="mobile-link">Staff News</a>
+                <a href="Exploring_Boundless_Horizons.html" class="mobile-link">Blog</a>
+                <a href="Archive_Gallery.html" class="mobile-link">Archives</a>
             </div>
-            <div class="p-6 border-t border-gray-100">
-                <a href="Contact_Us.html" class="flex items-center justify-center gap-2 w-full px-6 py-4 bg-gradient-to-r from-[#e6007e] to-[#ff1493] text-white font-bold rounded-xl hover:shadow-lg transition-all">
-                    Contact Us
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
-                </a>
-            </div>
+        </div>
+
+        <div class="p-4 border-t border-gray-100">
+            <a href="Contact_Us.html" class="flex items-center justify-center gap-2 w-full px-6 py-4 bg-[#ed008e] text-white font-bold rounded-xl hover:shadow-lg transition-all">
+                Contact Us
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </a>
         </div>
     </div>
 
@@ -836,7 +973,7 @@
                 <div id="tab1" class="tab-pane active" role="tabpanel">
                     <h4 class="item-title"><strong>Our Expertise – Digital</strong></h4>
                     <div class="item-content">
-                        <div class="image-wrap" data-image="screenshot-2025-03-11-at-12.14.52-2288x1164.jpg"><img src="screenshot-2025-03-11-at-12.14.52-2288x1164.jpg" alt="Digital expertise"></div>
+                        <div class="image-wrap" data-image="screenshot-2025-03-11-at-12.14.52-2288x1164.jpeg"><img src="screenshot-2025-03-11-at-12.14.52-2288x1164.jpeg" alt="Digital expertise"></div>
                         <div class="text-wrapper">
                             <p class="item-text">
                                 <strong>Why Choose Us?</strong><br><br>
@@ -988,59 +1125,67 @@
         <div class="counter" id="lightboxCounter">1 / 8</div>
     </div>
 
-    <!-- ===== SCROLL PROGRESS RING ===== -->
-    <div class="progress-ring" id="progressRing" aria-hidden="true">
-        <svg viewBox="0 0 68 68">
-            <defs>
-                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#e6007e" />
-                    <stop offset="100%" stop-color="#ff1493" />
-                </linearGradient>
-            </defs>
-            <circle class="ring-track" cx="34" cy="34" r="30" />
-            <circle class="ring-bar" id="ringBar" cx="34" cy="34" r="30" />
+    <!-- ===== BACK TO TOP BUTTON (with integrated progress ring) ===== -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top" aria-hidden="false" tabindex="0">
+        <svg class="btb-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="btb-ring-track" cx="24" cy="24" r="21"></circle>
+            <circle class="btb-ring-progress" cx="24" cy="24" r="21"></circle>
         </svg>
-    </div>
-
-    <!-- ===== BACK TO TOP BUTTON ===== -->
-    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        <svg class="btb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"></path>
+            <path d="M5 12l7-7 7 7"></path>
         </svg>
     </button>
 
     <script>
         // ===== HEADER SCROLL =====
-        const header = document.getElementById('mainHeader');
+        const header = document.getElementById('premiumHeader');
         window.addEventListener('scroll', function() {
             header.classList.toggle('scrolled', window.scrollY > 20);
-        });
+        }, { passive: true });
 
-        // ===== MOBILE MENU =====
-        const menuBtn = document.getElementById('menuBtn');
+        // ===== MOBILE MENU (premium) =====
+        const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
-        const closeBtn = document.getElementById('closeMenu');
+        const closeMenu = document.getElementById('closeMenu');
 
-        function openMenu() {
-            mobileMenu.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            document.body.classList.add('menu-open');
-        }
-        function closeMenu() {
-            mobileMenu.classList.remove('open');
-            document.body.style.overflow = '';
-            document.body.classList.remove('menu-open');
-        }
-        if (menuBtn) menuBtn.addEventListener('click', openMenu);
-        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-        window.addEventListener('resize', function() { if (window.innerWidth >= 1024) closeMenu(); });
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('open');
+                const isOpen = mobileMenu.classList.contains('open');
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+                document.body.classList.toggle('menu-open', isOpen);
+            });
 
-        window.toggleAccordion = function(id) {
-            const panel = document.getElementById(id);
-            if (!panel) return;
-            panel.classList.toggle('hidden');
-        };
+            if (closeMenu) {
+                closeMenu.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                    document.body.classList.remove('menu-open');
+                });
+            }
+
+            mobileMenu.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                    document.body.classList.remove('menu-open');
+                });
+            });
+        }
+
+        // ── Close menu on resize to desktop ──
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768) {
+                if (mobileMenu) mobileMenu.classList.remove('open');
+                if (hamburger) hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+                document.body.classList.remove('menu-open');
+            }
+        });
 
         // ===== TABS =====
         const tabLinks = document.querySelectorAll('#tabList .nav-link');
@@ -1136,13 +1281,12 @@
             }
         });
 
-        // ===== BACK TO TOP BUTTON + SCROLL PROGRESS RING =====
+        // ===== BACK TO TOP BUTTON + INTEGRATED PROGRESS RING =====
         const backToTopBtn = document.getElementById('backToTopBtn');
-        const progressRing = document.getElementById('progressRing');
-        const ringBar = document.getElementById('ringBar');
+        const ringBar = backToTopBtn.querySelector('.btb-ring-progress');
 
-        // Ring geometry: r = 30 → circumference = 2πr ≈ 188.5
-        const RING_CIRCUMFERENCE = 2 * Math.PI * 30;
+        // Ring geometry: r = 21 → circumference = 2π × 21 ≈ 131.95
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 21;
 
         if (ringBar) {
             ringBar.style.strokeDasharray = RING_CIRCUMFERENCE;
@@ -1165,12 +1309,9 @@
                 ringBar.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
             }
 
-            // ── Show / hide both the ring and the button ──
+            // ── Show / hide the button (with integrated ring) ──
             const shouldShow = scrollTop > 400;
             backToTopBtn.classList.toggle('visible', shouldShow);
-            if (progressRing) {
-                progressRing.classList.toggle('visible', shouldShow);
-            }
 
             ticking = false;
         }
