@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Advertising Case Studies | O'Brian Group</title>
-    <meta name="description" content="A Dive into Our Advertising Triumphs — Case Studies in Excellence." />
+    <title>Blog | O'Brian Group</title>
+    <meta name="description" content="Exploring boundless horizons — navigating the world of branding, advertising, and digital innovation with O'BRIAN." />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com">
@@ -39,9 +39,7 @@
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'slide-up': 'slideUp 0.8s ease-out forwards',
-                        'wave': 'wave 20s linear infinite',
                     },
                     keyframes: {
                         float: {
@@ -51,10 +49,6 @@
                         slideUp: {
                             '0%': { opacity: '0', transform: 'translateY(40px)' },
                             '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        wave: {
-                            '0%': { transform: 'translateX(0)' },
-                            '100%': { transform: 'translateX(-50%)' },
                         }
                     }
                 }
@@ -361,212 +355,300 @@
             color: #ed008e;
         }
 
-        /* ===== HERO ===== */
+        /* ===== HERO WITH FEATURED BLOG IMAGE ===== */
         .hero {
-            padding: 100px 0 80px;
+            padding: 80px 0 40px;
             background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -30%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(35, 30, 31, 0.02) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .hero .container {
-            position: relative;
-            z-index: 1;
-        }
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        .hero-content h1 {
-            font-size: clamp(2.8rem, 6vw, 4.2rem);
+        .hero h1 {
+            font-size: clamp(2.8rem, 5vw, 4rem);
             font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
             color: #231e1f;
             margin-bottom: 16px;
+            letter-spacing: -0.02em;
         }
-        .hero-content h1 .highlight {
+        .hero h1 .highlight {
             background: linear-gradient(135deg, #e6007e, #ff4dab);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        .hero-content p {
+        .hero p {
             font-size: 1.15rem;
             color: #4a4a4a;
-            max-width: 520px;
-            margin-bottom: 24px;
+            max-width: 600px;
+            margin: 0 auto 12px;
             font-weight: 400;
             line-height: 1.7;
         }
+
         .hero-image-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.2);
             position: relative;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(145deg, #f0e4ea, #faf5f7);
         }
         .hero-image-wrapper img {
-            max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-            transition: transform 0.6s ease;
-        }
-        .hero-image-wrapper img:hover {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            filter: blur(8px);
             transform: scale(1.02);
+            transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease;
+        }
+        .hero-image-wrapper img.loaded {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+        .hero-image-wrapper:hover img.loaded {
+            transform: scale(1.03);
+        }
+        .hero-image-badge {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(230, 0, 126, 0.92);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 14px rgba(230, 0, 126, 0.35);
+            z-index: 2;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-image-wrapper img {
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+                transition: none !important;
+            }
         }
 
-        /* ===== CASE GRID ===== */
-        .section-case-grid {
-            padding: 80px 0;
+        /* ===== BLOG CARDS ===== */
+        .blog-section {
+            padding: 40px 0 80px;
             background: #ffffff;
         }
-        .section-case-grid .section-header {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 56px;
-        }
-        .section-case-grid .section-header .label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: #e6007e;
-            margin-bottom: 12px;
-        }
-        .section-case-grid .section-header h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 800;
-            color: #231e1f;
-            line-height: 1.15;
-            margin-bottom: 16px;
-        }
-        .section-case-grid .section-header p {
-            color: #475569;
-            font-size: 1.05rem;
-            font-weight: 400;
-        }
-        .case-grid {
+        .blog-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 40px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
         }
-        .case-card {
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 32px;
-            border: 1px solid #eef2f6;
-            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-        .case-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px -12px rgba(35, 30, 31, 0.12);
-            border-color: #e6007e;
-        }
-        .case-card .image-wrapper {
+        .blog-card {
+            background: white;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            cursor: pointer;
-            transition: transform 0.4s ease;
-            position: relative;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eef2f6;
         }
-        .case-card .image-wrapper:hover {
-            transform: scale(1.02);
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(230, 0, 126, 0.12);
         }
-        .case-card .image-wrapper img {
+        .blog-card .card-img {
+            height: 200px;
+            overflow: hidden;
+            background: #f5f5f7;
+        }
+        .blog-card .card-img img {
             width: 100%;
-            height: auto;
-            display: block;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
-        .case-card .text-wrapper h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #231e1f;
-            margin-bottom: 12px;
+        .blog-card:hover .card-img img {
+            transform: scale(1.05);
         }
-        .case-card .text-wrapper p {
-            font-size: 0.95rem;
-            color: #4a4a4a;
-            line-height: 1.8;
+        .blog-card .card-body {
+            padding: 24px;
         }
-        .case-card .text-wrapper .case-number {
-            display: inline-block;
-            font-weight: 700;
-            font-size: 0.8rem;
+        .blog-card .card-body .tag {
+            font-size: 0.7rem;
+            font-weight: 600;
             color: #e6007e;
+            text-transform: uppercase;
             letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .blog-card .card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
             margin-bottom: 8px;
+            color: #231e1f;
+        }
+        .blog-card .card-body h3 a {
+            color: inherit;
+            transition: color 0.2s;
+        }
+        .blog-card .card-body h3 a:hover {
+            color: #e6007e;
+        }
+        .blog-card .card-body p {
+            font-size: 0.9rem;
+            color: #4a4a4a;
+            line-height: 1.6;
         }
 
-        /* ===== CTA ===== */
-        .cta-section {
-            background: linear-gradient(160deg, #f1f5f9 0%, #ffffff 100%);
-            padding: 80px 0;
+        /* ===== FEATURED SECTION ===== */
+        .featured-section {
+            padding: 40px 0 80px;
+            background: #f8fafc;
+        }
+        .featured-section .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .featured-section .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #231e1f;
+        }
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .featured-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f6;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
         }
-        .cta-section h2 {
-            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-            font-weight: 800;
+        .featured-item:hover {
+            border-color: #e6007e;
+            box-shadow: 0 8px 24px rgba(230, 0, 126, 0.08);
+        }
+        .featured-item .item-img {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .featured-item .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .featured-item:hover .item-img img {
+            transform: scale(1.03);
+        }
+        .featured-item .content h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .featured-item .content h4 a {
             color: #231e1f;
-            margin-bottom: 12px;
+            transition: color 0.2s;
         }
-        .cta-section p {
+        .featured-item .content h4 a:hover {
+            color: #e6007e;
+        }
+        .featured-item .content p {
+            font-size: 0.85rem;
             color: #475569;
-            font-size: 1.05rem;
-            max-width: 560px;
-            margin: 0 auto 32px;
         }
-        .cta-section .btn-group {
+
+        /* ===== BANNER ===== */
+        .banner-section {
+            padding: 80px 0;
+            background: #231e1f;
+            text-align: center;
+            color: white;
+        }
+        .banner-section h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .banner-section h2 .highlight {
+            background: linear-gradient(135deg, #e6007e, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .banner-section .sub {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 28px;
+        }
+        .banner-section .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #e6007e, #ff1493);
+            color: white;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(230, 0, 126, 0.3);
+        }
+        .banner-section .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(230, 0, 126, 0.4);
+        }
+
+        /* ===== SOCIAL ===== */
+        .social-section {
+            padding: 40px 0 60px;
+            background: #ffffff;
+            text-align: center;
+        }
+        .social-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #231e1f;
+            margin-bottom: 24px;
+        }
+        .social-list {
             display: flex;
-            gap: 16px;
             justify-content: center;
+            gap: 16px;
             flex-wrap: wrap;
         }
-        .cta-section .btn {
-            display: inline-block;
-            padding: 14px 40px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.9rem;
+        .social-list a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #1a1a1a;
+            font-size: 1.3rem;
             transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
         }
-        .cta-section .btn-primary {
-            background: #231e1f;
-            color: #fff;
-        }
-        .cta-section .btn-primary:hover {
-            background: #3a3233;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px -8px rgba(35, 30, 31, 0.2);
-        }
-        .cta-section .btn-outline {
-            background: transparent;
-            color: #231e1f;
-            border: 2px solid #231e1f;
-        }
-        .cta-section .btn-outline:hover {
-            background: #231e1f;
-            color: #fff;
-            transform: translateY(-2px);
+        .social-list a:hover {
+            background: #e6007e;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(230, 0, 126, 0.25);
         }
 
         /* ===== FOOTER ===== */
@@ -636,63 +718,6 @@
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             font-size: 0.8rem;
             color: #64748b;
-        }
-
-        /* ===== LIGHTBOX ===== */
-        .lightbox-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            z-index: 999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            cursor: pointer;
-        }
-        .lightbox-overlay.active {
-            display: flex;
-        }
-        .lightbox-content {
-            max-width: 90vw;
-            max-height: 90vh;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: default;
-        }
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 80vh;
-            border-radius: 12px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-            object-fit: contain;
-            background: #fff;
-        }
-        .lightbox-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            background: rgba(255, 255, 255, 0.15);
-            border: none;
-            color: white;
-            font-size: 2rem;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-        }
-        .lightbox-close:hover {
-            background: #e6007e;
-            transform: rotate(90deg);
         }
 
         /* ===== BACK TO TOP BUTTON ===== */
@@ -767,6 +792,12 @@
             transform: translateY(-2px);
         }
 
+        body.menu-open .back-to-top {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
         @media (max-width: 768px) {
             .back-to-top {
                 bottom: 24px;
@@ -791,30 +822,6 @@
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .case-card {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .case-card .image-wrapper {
-                max-width: 100%;
-            }
-        }
-        @media (max-width: 992px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-            .hero-content p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .hero-image-wrapper {
-                max-width: 80%;
-                margin: 0 auto;
-            }
-        }
         @media (max-width: 768px) {
             body {
                 padding-top: 64px;
@@ -829,36 +836,40 @@
             .mobile-menu-panel-premium.open { transform: translateX(0); }
 
             .hero {
-                padding: 80px 0 60px;
+                padding: 60px 0 30px;
             }
-            .hero-content h1 {
+            .hero h1 {
                 font-size: 2.2rem;
             }
             .hero-image-wrapper {
-                max-width: 100%;
+                margin-top: 30px;
+                border-radius: 14px;
             }
-            .case-card {
-                padding: 24px;
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-grid {
+                grid-template-columns: 1fr;
             }
             .footer .container {
                 grid-template-columns: 1fr 1fr;
-            }
-            .cta-section .btn-group {
-                flex-direction: column;
-                align-items: center;
-            }
-            .cta-section .btn {
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
             }
         }
         @media (max-width: 480px) {
             .footer .container {
                 grid-template-columns: 1fr;
             }
-            .hero-content h1 {
+            .hero h1 {
                 font-size: 2rem;
+            }
+            .hero-image-wrapper {
+                border-radius: 12px;
+            }
+            .hero-image-badge {
+                font-size: 0.6rem;
+                padding: 6px 12px;
+                bottom: 12px;
+                left: 12px;
             }
         }
     </style>
@@ -881,7 +892,7 @@
                     <li><a href="Our_Work.html">Our Work</a></li>
                     <li><a href="Client_Experience.html">Client Experience</a></li>
                     <li class="dropdown">
-                        <a href="#" class="active">
+                        <a href="#">
                             Case Studies
                             <svg class="chevron-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                         </a>
@@ -903,7 +914,7 @@
                         </div>
                     </li>
                     <li><a href="Staff_News.html">Staff News</a></li>
-                    <li><a href="Exploring_Boundless_Horizons.html">Blog</a></li>
+                    <li><a href="Exploring_Boundless_Horizons.html" class="active">Blog</a></li>
                     <li><a href="Archive_Gallery.html">Archives</a></li>
                 </ul>
 
@@ -923,7 +934,7 @@
     <div class="mobile-menu-panel-premium" id="mobileMenu">
         <div class="flex justify-between items-center p-4 border-b border-gray-100">
             <a href="Home.html" class="flex items-center gap-3">
-                <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-8 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
+                <img src="rent-logo-4461219.webp" alt="O'Brian Group" class="h-8 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
                 <span class="font-black text-xl text-[#231e1f]">O'BRIAN</span>
             </a>
             <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" id="closeMenu" aria-label="Close menu">
@@ -942,7 +953,7 @@
 
                 <div class="mobile-dropdown-title">Case Studies</div>
                 <div class="mobile-dropdown-items">
-                    <a href="Adv_Case_Studies.html" style="color:#ed008e; font-weight:700;">Advertising</a>
+                    <a href="Adv_Case_Studies.html">Advertising</a>
                     <a href="Digital_Case_Studies.html">Digital</a>
                     <a href="Consulting_Case_Studies.html">Consulting</a>
                 </div>
@@ -955,7 +966,7 @@
                 </div>
 
                 <a href="Staff_News.html" class="mobile-link">Staff News</a>
-                <a href="Exploring_Boundless_Horizons.html" class="mobile-link">Blog</a>
+                <a href="Exploring_Boundless_Horizons.html" class="mobile-link" style="color:#ed008e; font-weight:700;">Blog</a>
                 <a href="Archive_Gallery.html" class="mobile-link">Archives</a>
             </div>
         </div>
@@ -968,167 +979,254 @@
         </div>
     </div>
 
-    <!-- ===== HERO ===== -->
+    <!-- ===== HERO WITH FEATURED BLOG IMAGE ===== -->
     <section class="hero">
         <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <h1>
-                        Advertising <br />
-                        <span class="highlight">Case Studies</span>
-                    </h1>
-                    <p>
-                        A dive into our advertising triumphs — where strategy meets creativity,
-                        and results speak louder than words.
-                    </p>
+            <h1>Exploring <span class="highlight">Boundless Horizons</span></h1>
+            <p>Navigating the world of branding, advertising, and digital innovation with O'BRIAN.</p>
+
+            <!-- Featured blog image inside the hero -->
+            <div class="hero-image-wrapper">
+                <span class="hero-image-badge">Featured from the blog</span>
+                <img src="blog-staff-news-hero 2.webp"
+                     alt="Editorial illustration representing boundless creative horizons"
+                     width="1280" height="720"
+                     loading="lazy"
+                     decoding="async"
+                     onload="this.classList.add('loaded');"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1280 720%22%3E%3Crect width=%221280%22 height=%22720%22 fill=%22%23f5edf0%22/%3E%3Ctext x=%22640%22 y=%22380%22 font-size=%2242%22 text-anchor=%22middle%22 fill=%22%23e6007e%22 font-family=%22Montserrat,sans-serif%22 font-weight=%22bold%22%3EO%27Brian Group %C2%B7 Boundless Horizons%3C/text%3E%3C/svg%3E';this.classList.add('loaded');" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG CARDS ===== -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-grid">
+                <!-- Card 1 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Marginalian_Editions.html">
+                            <img src="themarginalian-org-editions-2025-12-18-08-12.jpg" alt="Marginalian Editions" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Marginalian_Editions.html">Marginalian Editions</a></h3>
+                        <p>I have become a person on the pages and in the margins of books.</p>
+                    </div>
                 </div>
-                <div class="hero-image-wrapper">
-                    <img src="advertising-c2-.3copy-1.png" alt="Advertising case study hero" loading="eager" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22300%22%3E%3Crect fill=%22%23e6007e%22 width=%22500%22 height=%22300%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Montserrat%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22%3EAdvertising%3C/text%3E%3C/svg%3E'" />
+
+                <!-- Card 2 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="A Year in Reading.html">
+                            <img src="year-in-reading-brendan-3.webp" alt="Thoughtful stories" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="A Year in Reading.html">Thoughtful stories for thoughtless times</a></h3>
+                        <p>Longreads has published hundreds of original stories—personal essays, reported features, reading lists, and more.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Blog_Digital_Marketing.html">
+                            <img src="network-6379753.jpg" alt="O'Brian Digital" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Blog_Digital_Marketing.html">Mxolisi Tyawa @ObrianSA</a></h3>
+                        <p>O'Brian Digital — insights from our team.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Doing_Advertising That_Keeps_Working.html">
+                            <img src="doing-the-advertising-that-realy-matters.png" alt="Doing advertising that matters" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Doing_Advertising_That_Keeps_Working.html">Doing Advertising That Keeps Working</a></h3>
+                        <p>By Mxolisi Tyawa @ObrianSA</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="The_Camino_de_Santiago.html">
+                            <img src="screenshot-2025-03-04-at-13.36.05-5.png" alt="Doing the Camino" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="The_Camino_de_Santiago.html">Doing the Camino</a></h3>
+                        <p>Is a large network of ancient pilgrim routes stretching across Europe and coming together at the tomb of St. James.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Digital_Havoc.html">
+                            <img src="hacking-rl-final.webp" alt="Digital Havoc" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Digital_Havoc.html">Digital Havoc: A Reading List About Hacking</a></h3>
+                        <p>Behind the 1s and 0s, hackers are still people—and their motivations are more nuanced than you might think.</p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Current_VS_F.html">
+                            <img src="cost-vs-value-5.webp" alt="Cost vs Value" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Current_VS_F.html">Current Cost versus Future Value of Advertising</a></h3>
+                        <p>By Mxolisi Tyawa @ObrianSA</p>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Transformation.html">
+                            <img src="tranformation.webp" alt="Transformation" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Transformation.html">Transformation in the Ad Industry, 25 Years On</a></h3>
+                        <p>By Mxolisi Tyawa @ObrianSA</p>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="When_We_Are_Afraid.html">
+                            <img src="when-we-are-afraid.webp" alt="When We Are Afraid" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="When_We_Are_Afraid.html">When We Are Afraid</a></h3>
+                        <p>By Anne P. Beatty | Anne P. Beatty writes and teaches in Greensboro, North Carolina.</p>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="blog-card">
+                    <div class="card-img">
+                        <a href="Clown_Motel.html">
+                            <img src="clownsignweb-web.jpeg" alt="Clown Motel" />
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Readmore</div>
+                        <h3><a href="Clown_Motel.html">In the American West, a Clown Motel and a Cemetery Tell a Story of Kitsch and Carnage</a></h3>
+                        <p>In the desert of central Nevada, somewhere between a shuttered brothel and a nuclear test site, lies the tiny town of Tonopah.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== CASE STUDIES GRID ===== -->
-    <section class="section-case-grid">
+    <!-- ===== FEATURED SECTION ===== -->
+    <section class="featured-section">
         <div class="container">
             <div class="section-header">
-                <div class="label">Our Work</div>
-                <h2>Advertising Excellence</h2>
-                <p>Explore how we've helped brands across industries tell their stories and achieve measurable impact.</p>
+                <h2>Fea-tured <br />THE WEEKLY READS:</h2>
             </div>
-
-            <div class="case-grid">
-
-                <!-- BEDIA -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="bedia.jpg" alt="BEDIA Trade & Investment" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EBEDIA%3C/text%3E%3C/svg%3E'" />
+            <div class="featured-grid">
+                <div class="featured-item">
+                    <div class="item-img">
+                        <a href="https://www.themarginalian.org/2024/10/22/marginalian-18/" target="_blank">
+                            <img src="themarginalian.jpg" alt="The Marginalian" />
+                        </a>
                     </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 01</div>
-                        <h3>BEDIA Trade &amp; Investment</h3>
-                        <p>
-                            BEDIA (Botswana Export Development and Investment Authority). The "Botswana Now Open For Business" campaign sought to establish Botswana as an attractive investor destination by highlighting key investment opportunities and asking the target audience to re-evaluate all they thought they knew about Botswana.
-                            <br /><br />
-                            To create the required awareness for BEDIA and its role, our proposition was to position BEDIA as the only and main channel to drive investment into Botswana. The campaign managed to maximize and effectively enhance the image and visibility of Botswana generally and BEDIA specifically.
-                        </p>
+                    <div class="content">
+                        <h4><a href="https://www.themarginalian.org/2024/10/22/marginalian-18/" target="_blank">The Marginalian</a></h4>
+                        <p>By Maria Popova</p>
                     </div>
                 </div>
-
-                <!-- ABSA Microloans -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="8-1.jpg" alt="ABSA Microloans" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EABSA%3C/text%3E%3C/svg%3E'" />
+                <div class="featured-item">
+                    <div class="item-img">
+                        <a href="https://kojobaffoe.com/" target="_blank">
+                            <img src="kojobaffoe.jpg" alt="kojobaffoe Zebraculture" />
+                        </a>
                     </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 02</div>
-                        <h3>ABSA Microloans</h3>
-                        <p>
-                            At the time of the Izokuvusa Micro-Loan campaign launch, none of the main banks offered micro-loans. The Absa campaign specifically targeted the LSM 1-5 who were not catered to by the mainstream banks. This target market is the one most likely to approach the ruthless loan sharks known in South African townships as "Abo-Mashonisa" – a Zulu word meaning those who sink or drown you. The other primary objective was to establish Absa as the first choice Micro-Loan lender for the responsible borrower.
-                        </p>
+                    <div class="content">
+                        <h4><a href="https://kojobaffoe.com/" target="_blank">kojobaffoe Zebraculture</a></h4>
+                        <p>Kojobaffoe</p>
                     </div>
                 </div>
-
-                <!-- AfriPortico -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="7-2.jpg" alt="AfriPortico" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EAfriPortico%3C/text%3E%3C/svg%3E'" />
+                <div class="featured-item">
+                    <div class="item-img">
+                        <a href="https://adage.com/article/podcast-ad-lib/consultant-avi-dan-state-industry-business-defensive/2177781/" target="_blank">
+                            <img src="adage.jpg" alt="Avidan strategies" />
+                        </a>
                     </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 03</div>
-                        <h3>AfriPortico</h3>
-                        <p>
-                            Afriportico is a world-class tourism development service/product created to reach and serve the continental and global tourism market. It was conceptualized and created as a tourism portal aimed at providing a one-stop-shop solution for tourists coming into SA and specifically KZN in the build up to the 2010 Soccer World Cup. The portal listed all the top-end black owned tourism establishments and related operators in KZN, the idea was to unify their sales and marketing efforts for maximum reach and penetration of targeted markets and potential World Cup visitors.
-                        </p>
+                    <div class="content">
+                        <h4><a href="https://adage.com/article/podcast-ad-lib/consultant-avi-dan-state-industry-business-defensive/2177781/" target="_blank">Avidan strategies</a></h4>
+                        <p>Adage</p>
                     </div>
                 </div>
-
-                <!-- MZANSI Money Transfer -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="mzansimoneytranfer.jpg" alt="MZANSI Money Transfer" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EMZANSI%3C/text%3E%3C/svg%3E'" />
+                <div class="featured-item">
+                    <div class="item-img">
+                        <a href="https://longreads.com/reading-lists/" target="_blank">
+                            <img src="longreads.2.jpg" alt="Long-reads" />
+                        </a>
                     </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 04</div>
-                        <h3>MZANSI Money Transfer</h3>
-                        <p>
-                            In the realm of financial services, MZANSI Money Transfer faced the intricate challenge of communicating a diverse range of features and benefits. Recognising the potency of simplicity in advertising, our strategy focused on distilling complex information into clear, concise messages to ensure easy comprehension for the audience. Through visually appealing and uncluttered advertisements across multiple channels, the campaign successfully increased engagement, enhanced brand perception, and improved conversion rates.
-                        </p>
+                    <div class="content">
+                        <h4><a href="https://longreads.com/reading-lists/" target="_blank">Long-reads</a></h4>
+                        <p>Longreads</p>
                     </div>
                 </div>
-
-                <!-- SizweNtsalubaGobodo -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="sizwentsaluba.jpg" alt="SizweNtsalubaGobodo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3ESNG%3C/text%3E%3C/svg%3E'" />
-                    </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 05</div>
-                        <h3>SizweNtsalubaGobodo</h3>
-                        <p>
-                            In the merger of two leading black accounting firms, SizweNtsalubaVSP and Gobodo Incorporated, the birth of SizweNtsalubaGobodo marked a transformative chapter in South Africa's financial sector. Our advertising strategy focused on seamlessly integrating the two entities, emphasizing shared values and the amplified capabilities of the new powerhouse. The campaign successfully communicated SizweNtsalubaGobodo's commitment to diversity, professional excellence, and client-centric service.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Aberdare Cables -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="11-1.jpg" alt="Aberdare Cables" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EAberdare%3C/text%3E%3C/svg%3E'" />
-                    </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 06</div>
-                        <h3>Aberdare Cables</h3>
-                        <p>
-                            Aberdare Cables is a leading cable manufacturer with six manufacturing sites (Three in South Africa and one in Mozambique, Portugal and Spain). With a customer base that includes power supply authorities, railway and transport organizations, municipalities, and companies in industries such as petrochemicals, mining, industrial and domestic construction or building.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- EPWP -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="epwp-3.jpeg" alt="EPWP" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EEPWP%3C/text%3E%3C/svg%3E'" />
-                    </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 07</div>
-                        <h3>EPWP: Expanded Public Works Programme</h3>
-                        <p>
-                            The Expanded Public Works Programme is a government initiative aimed at skilling and developing SA's ordinary men and women so that they achieve gainful employment and thereby alleviate poverty and joblessness. At the time of the EPWP launch, South Africa's unemployment figures were hovering around 40%. The task of the agency was to bring forward a launch strategy and communications campaign that would reach all South Africans, without over promising whilst resonating with the affected.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BP Gas -->
-                <div class="case-card">
-                    <div class="image-wrapper" onclick="openLightbox(this.querySelector('img'))">
-                        <img src="bp-gas.jpeg" alt="BP Gas" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22155%22 font-family=%22Montserrat%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23888%22%3EBP%20Gas%3C/text%3E%3C/svg%3E'" />
-                    </div>
-                    <div class="text-wrapper">
-                        <div class="case-number">Case Study 08</div>
-                        <h3>BP Gas</h3>
-                        <p>
-                            South Africans living in townships, rural areas and squatter camps often use dangerous, unsafe energy alternatives, hence the idea and importance to introduce the use of Gas to this segment of the domestic energy market.
-                        </p>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="cta-section">
+    <!-- ===== BANNER ===== -->
+    <section class="banner-section">
         <div class="container">
-            <h2>Ready to Turn Your Idea Into Impact?</h2>
-            <p>
-                Let's create something extraordinary together. Whether it's advertising,
-                digital, or consulting — we're here to bring your vision to life.
-            </p>
-            <div class="btn-group">
-                <a href="Contact_Us.html" class="btn btn-primary">Start Your Journey</a>
-                <a href="Our_Work.html" class="btn btn-outline">View Our Work</a>
+            <h2><span class="highlight">29 Years</span> Of</h2>
+            <div class="sub">Logic in our magic!</div>
+            <a href="Contact_Us.html" class="btn"><i class="fas fa-mug-hot"></i> TALK TO US</a>
+        </div>
+    </section>
+
+    <!-- ===== SOCIAL ===== -->
+    <section class="social-section">
+        <div class="container">
+            <h3>Follow us</h3>
+            <div class="social-list">
+                <a href="https://www.facebook.com/profile.php?id=100094029616085" target="_blank" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://x.com/ObrianSA" target="_blank" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/obriandigital/" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://za.linkedin.com/company/o-brian-digital" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
             </div>
         </div>
     </section>
@@ -1169,10 +1267,10 @@
             <div>
                 <h5>Follow Us</h5>
                 <div class="social">
-                    <a href="https://www.facebook.com/profile.php?id=100094029616085" aria-label="Facebook">fb</a>
-                    <a href="https://x.com/ObrianSA" aria-label="Twitter">𝕏</a>
-                    <a href="https://www.instagram.com/obriandigital/" aria-label="Instagram">ig</a>
-                    <a href="https://za.linkedin.com/company/o-brian-digital" aria-label="LinkedIn">in</a>
+                    <a href="https://www.facebook.com/profile.php?id=100094029616085" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/ObrianSA" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/obriandigital/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://za.linkedin.com/company/o-brian-digital" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
             <div class="copyright">
@@ -1180,16 +1278,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- ===== LIGHTBOX ===== -->
-    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <button class="lightbox-close" onclick="closeLightbox()">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <img id="lightboxImage" src="" alt="Enlarged case study image" />
-        </div>
-    </div>
 
     <!-- ===== BACK TO TOP BUTTON (with integrated progress ring) ===== -->
     <button class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top" aria-hidden="false" tabindex="0">
@@ -1206,10 +1294,12 @@
     <!-- ===== SCRIPTS ===== -->
     <script>
         (function() {
-            // ── Header scroll effect ──
+            'use strict';
+
+            // Header scroll effect
             const header = document.getElementById('premiumHeader');
 
-            // ── Mobile menu toggle (premium) ──
+            // Mobile menu toggle (premium)
             const hamburger = document.getElementById('hamburger');
             const mobileMenu = document.getElementById('mobileMenu');
             const closeMenu = document.getElementById('closeMenu');
@@ -1218,7 +1308,9 @@
                 hamburger.addEventListener('click', function() {
                     this.classList.toggle('active');
                     mobileMenu.classList.toggle('open');
-                    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+                    const isOpen = mobileMenu.classList.contains('open');
+                    document.body.style.overflow = isOpen ? 'hidden' : '';
+                    document.body.classList.toggle('menu-open', isOpen);
                 });
 
                 if (closeMenu) {
@@ -1226,6 +1318,7 @@
                         hamburger.classList.remove('active');
                         mobileMenu.classList.remove('open');
                         document.body.style.overflow = '';
+                        document.body.classList.remove('menu-open');
                     });
                 }
 
@@ -1234,48 +1327,26 @@
                         hamburger.classList.remove('active');
                         mobileMenu.classList.remove('open');
                         document.body.style.overflow = '';
+                        document.body.classList.remove('menu-open');
                     });
                 });
             }
 
-            // ── Close menu on resize to desktop ──
+            // Close menu on resize to desktop
             window.addEventListener('resize', function() {
                 if (window.innerWidth >= 768) {
                     if (mobileMenu) mobileMenu.classList.remove('open');
                     if (hamburger) hamburger.classList.remove('active');
                     document.body.style.overflow = '';
+                    document.body.classList.remove('menu-open');
                 }
             });
 
-            // ── Lightbox ──
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImage = document.getElementById('lightboxImage');
-
-            window.openLightbox = function(imgElement) {
-                if (!imgElement) return;
-                lightboxImage.src = imgElement.src;
-                lightboxImage.alt = imgElement.alt || 'Enlarged image';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            };
-
-            window.closeLightbox = function() {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-                setTimeout(() => {
-                    lightboxImage.src = '';
-                }, 300);
-            };
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeLightbox();
-                }
-            });
-
-            // ===== SCROLL UI: header + back-to-top + integrated progress ring =====
+            // ===== BACK TO TOP BUTTON + INTEGRATED PROGRESS RING =====
             const backToTopBtn = document.getElementById('backToTopBtn');
             const ringBar = backToTopBtn.querySelector('.btb-ring-progress');
+
+            // Ring geometry: r = 21 → circumference = 2π × 21 ≈ 131.95
             const RING_CIRCUMFERENCE = 2 * Math.PI * 21;
 
             if (ringBar) {
@@ -1292,17 +1363,18 @@
                     0
                 );
 
+                // ── Scroll progress (0 → 1) ──
                 const progress = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
 
                 if (ringBar) {
                     ringBar.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
                 }
 
+                // ── Show / hide the button (with integrated ring) ──
                 const shouldShow = scrollTop > 400;
                 backToTopBtn.classList.toggle('visible', shouldShow);
-                backToTopBtn.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
-                backToTopBtn.tabIndex = shouldShow ? 0 : -1;
 
+                // ── Header ──
                 if (header) header.classList.toggle('scrolled', scrollTop > 20);
 
                 ticking = false;
@@ -1319,16 +1391,15 @@
             window.addEventListener('resize', requestScrollUI);
             window.addEventListener('load', requestScrollUI);
 
+            // Initial paint
             updateScrollUI();
 
-            // ── Back to top click ──
             backToTopBtn.addEventListener('click', function() {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
                 });
             });
-
         })();
     </script>
 
