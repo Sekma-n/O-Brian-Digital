@@ -7,10 +7,8 @@
     <meta name="description" content="Current Cost versus Future Value of Advertising — by @ObrianSA (Mxolisi Tyawa)." />
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com">
-    </script>
-    <script src="https://unpkg.com/lucide@latest">
-    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,115 +121,189 @@
             border-radius: 4px;
         }
 
-        /* ===== HEADER ===== */
-        .header-glass {
+        /* ===== PREMIUM HEADER STYLES (from Our_Work.html) ===== */
+        .premium-header {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            z-index: 50;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: box-shadow 0.3s, background 0.3s;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            right: 0;
+            z-index: 1000;
+            background: #ffffff;
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(35, 30, 31, 0.06);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 0 28px;
+            box-shadow: 0 1px 4px rgba(35, 30, 31, 0.02);
         }
-        .header-glass.scrolled {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        .premium-header.scrolled {
             background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 32px rgba(35, 30, 31, 0.06);
         }
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        .logo-wrap { display: flex; align-items: center; flex-shrink: 0; }
+        .logo-wrap img { display: block; }
 
-        .nav-link-new {
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            border-radius: 0.5rem;
-            transition: all 0.3s ease;
-            display: inline-block;
-            cursor: pointer;
+        .nav-wrap { display: flex; align-items: center; gap: 8px; }
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
         }
-        .nav-link-new:hover {
-            color: #e6007e;
-            background-color: #fdf2f8;
+        .nav-list > li { position: relative; }
+        .nav-list > li > a {
+            display: block;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(35, 30, 31, 0.70);
+            border-radius: 8px;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.2px;
+            position: relative;
+            text-decoration: none;
         }
-
-        .dropdown-menu-custom {
+        .nav-list > li > a:hover,
+        .nav-list > li > a.active {
+            color: #231e1f;
+            background: rgba(237, 0, 142, 0.06);
+        }
+        .nav-list > li > a.active::after {
+            content: '';
             position: absolute;
-            top: 100%;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(135deg, #ed008e 0%, #b0006a 100%);
+            border-radius: 2px;
+        }
+
+        /* DROPDOWN */
+        .nav-list .dropdown { position: relative; }
+        .nav-list .dropdown > a { display: flex; align-items: center; gap: 4px; }
+        .nav-list .dropdown > a i { font-size: 10px; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
             left: 0;
-            margin-top: 0.5rem;
-            width: 200px;
-            background: white;
-            border-radius: 0.75rem;
-            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.15);
-            border: 1px solid #f3f4f6;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-radius: 8px;
+            padding: 8px 0;
+            border: 1px solid rgba(35, 30, 31, 0.06);
+            box-shadow: 0 24px 64px rgba(35, 30, 31, 0.14);
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-8px) scale(0.96);
-            transition: all 0.25s ease;
-            transform-origin: top left;
-            z-index: 60;
+            transform: translateY(8px) scale(0.98);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
         }
-        .group:hover .dropdown-menu-custom {
+        .dropdown:hover .dropdown-menu,
+        .dropdown.open .dropdown-menu {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
-        .dropdown-menu-custom a {
+        .dropdown:hover > a i,
+        .dropdown.open > a i { transform: rotate(180deg); }
+        .dropdown-menu a {
             display: block;
-            padding: 0.75rem 1.25rem;
-            font-size: 0.875rem;
-            color: #374151;
-            transition: background 0.2s, color 0.2s;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(35, 30, 31, 0.70);
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            text-decoration: none;
         }
-        .dropdown-menu-custom a:hover {
-            background: #fdf2f8;
-            color: #e6007e;
-        }
-        .dropdown-menu-custom a:first-child {
-            border-radius: 0.75rem 0.75rem 0 0;
-        }
-        .dropdown-menu-custom a:last-child {
-            border-radius: 0 0 0.75rem 0.75rem;
+        .dropdown-menu a:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #231e1f;
+            border-left-color: #ed008e;
         }
 
-        .btn-primary-pink {
+        /* CTA */
+        .btn-cta {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.75rem;
-            background: linear-gradient(135deg, #e6007e, #ff1493);
-            color: white;
-            font-weight: 700;
-            font-size: 0.875rem;
-            border-radius: 9999px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 14px rgba(230, 0, 126, 0.3);
+            gap: 8px;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #ed008e 0%, #b0006a 100%);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 20px rgba(237, 0, 142, 0.25);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            text-decoration: none;
         }
-        .btn-primary-pink:hover {
+        .btn-cta:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(230, 0, 126, 0.4);
-            color: white;
+            box-shadow: 0 8px 32px rgba(237, 0, 142, 0.35);
+            color: #ffffff;
         }
+        .btn-cta i { font-size: 14px; }
 
-        /* ===== MOBILE MENU ===== */
-        .mobile-menu-panel {
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: #231e1f;
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* MOBILE MENU PANEL */
+        .mobile-menu-panel-premium {
+            display: none;
             position: fixed;
-            inset: 0;
-            background: white;
-            z-index: 60;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999;
             transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             flex-direction: column;
             height: 100%;
             overflow-y: auto;
+            padding: 1.5rem;
         }
-        .mobile-menu-panel.open {
-            transform: translateX(0);
-        }
-        .mobile-menu-panel a {
+        .mobile-menu-panel-premium.open { transform: translateX(0); }
+        .mobile-menu-panel-premium .mobile-link {
             display: block;
             padding: 0.75rem 1rem;
             font-size: 1rem;
@@ -239,26 +311,36 @@
             color: #231e1f;
             border-radius: 0.5rem;
             transition: all 0.2s;
+            text-decoration: none;
         }
-        .mobile-menu-panel a:hover {
-            background: rgba(230, 0, 126, 0.06);
-            color: #e6007e;
+        .mobile-menu-panel-premium .mobile-link:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #ed008e;
             padding-left: 1.2rem;
         }
-        .mobile-menu-panel .mobile-dropdown-title {
+        .mobile-menu-panel-premium .mobile-dropdown-title {
             font-weight: 700;
             padding: 0.75rem 1rem;
             font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #6b7280;
+            margin-top: 8px;
         }
-        .mobile-menu-panel .mobile-dropdown-items {
-            padding-left: 1rem;
-        }
-        .mobile-menu-panel .mobile-dropdown-items a {
+        .mobile-menu-panel-premium .mobile-dropdown-items { padding-left: 1rem; }
+        .mobile-menu-panel-premium .mobile-dropdown-items a {
             font-weight: 400;
             font-size: 0.95rem;
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            color: #231e1f;
+            text-decoration: none;
+        }
+        .mobile-menu-panel-premium .mobile-dropdown-items a:hover {
+            background: rgba(237, 0, 142, 0.06);
+            color: #ed008e;
         }
 
         /* ===== BLOG POST HERO ===== */
@@ -539,29 +621,27 @@
             right: 30px;
             width: 56px;
             height: 56px;
-            padding: 0;
             border-radius: 50%;
             background: linear-gradient(135deg, #e6007e 0%, #ff1493 100%);
             color: #ffffff;
             border: none;
             cursor: pointer;
-            display: grid;
-            place-items: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 4px 15px rgba(230, 0, 126, 0.4);
-            transition: opacity 0.35s ease, visibility 0.35s ease,
-                        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
                         box-shadow 0.3s ease, background 0.3s ease;
             z-index: 999;
             opacity: 0;
-            visibility: hidden;
             transform: translateY(20px) scale(0.9);
             pointer-events: none;
+            padding: 0;
             outline: none;
             -webkit-tap-highlight-color: transparent;
         }
         .back-to-top.visible {
             opacity: 1;
-            visibility: visible;
             transform: translateY(0) scale(1);
             pointer-events: auto;
         }
@@ -598,7 +678,6 @@
             stroke: #ffffff;
             stroke-width: 3;
             stroke-linecap: round;
-            /* circumference = 2 * PI * 21 ≈ 131.95 */
             stroke-dasharray: 131.95;
             stroke-dashoffset: 131.95;
             transition: stroke-dashoffset 0.15s linear;
@@ -617,10 +696,24 @@
             transform: translateY(-2px);
         }
 
+        /* Hide back-to-top while mobile menu is open */
+        body.menu-open .back-to-top {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             body { padding-top: 64px; }
-            .header-glass { height: 64px; padding: 0 1rem; }
+            .premium-header { height: 64px; padding: 0 16px; }
+            .header-inner { height: 64px; }
+            .nav-wrap .nav-list { display: none; }
+            .nav-wrap .btn-cta { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu-panel-premium { display: flex; transform: translateX(100%); }
+            .mobile-menu-panel-premium.open { transform: translateX(0); }
+
             .post-hero { padding: 40px 0 24px; }
             .post-hero h1 { font-size: 2.2rem; }
             .post-content h2 { font-size: 1.6rem; }
@@ -652,154 +745,107 @@
             }
             .btb-arrow { width: 16px; height: 16px; }
         }
-
-        /* ── Reduced motion ── */
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .back-to-top, .btb-arrow, .btb-ring-progress { transition: none !important; }
-            .back-to-top:hover { transform: none; }
-            .back-to-top:hover .btb-arrow { transform: none; }
-        }
     </style>
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header class="header-glass" id="mainHeader">
-        <div class="max-w-7xl mx-auto px-4 md:px-6">
-            <div class="flex justify-between items-center h-20">
+    <!-- ===== PREMIUM HEADER (from Our_Work.html) ===== -->
+    <header class="premium-header" id="premiumHeader">
+        <div class="header-inner">
+            <!-- Logo -->
+            <a href="Home.html" class="logo-wrap">
+                <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-10 w-auto" style="height:2.75rem;width:auto;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Inter%22%3EO%3C/text%3E%3C/svg%3E'">
+            </a>
 
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-10 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23e6007e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Inter%22%3EO%3C/text%3E%3C/svg%3E'">
-                    <span class="font-black text-xl text-[#231e1f] tracking-tight hidden sm:inline"><span class="text-[#e6007e]"></span></span>
-                </a>
-
-                <!-- Desktop Nav -->
-                <div class="hidden lg:flex items-center gap-0.5">
-                    <a href="Home.html" class="nav-link-new">Home</a>
-                    <a href="About.html" class="nav-link-new">About</a>
-                    <a href="Our_Work.html" class="nav-link-new">Our Work</a>
-                    <a href="Client_Experience.html" class="nav-link-new">Client Experience</a>
-
-                    <div class="relative group">
-                        <button class="nav-link-new flex items-center gap-1">
-                            Case Studies
-                            <svg class="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="dropdown-menu-custom">
+            <!-- Navigation -->
+            <nav class="nav-wrap">
+                <ul class="nav-list" id="navList">
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Our_Work.html">Our Work</a></li>
+                    <li><a href="Client_Experience.html">Client Experience</a></li>
+                    <li class="dropdown">
+                        <a href="#">
+                            Case Studies <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu">
                             <a href="Adv_Case_Studies.html">Advertising</a>
                             <a href="Digital_Case_Studies.html">Digital</a>
                             <a href="Consulting_Case_Studies.html">Consulting</a>
                         </div>
-                    </div>
-
-                    <div class="relative group">
-                        <button class="nav-link-new flex items-center gap-1">
-                            Expertise
-                            <svg class="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="dropdown-menu-custom">
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">
+                            Expertise <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu">
                             <a href="Advertising_Expertise.html">Advertising</a>
                             <a href="Digital_Expertise.html">Digital</a>
                             <a href="Consulting_Expertise.html">Consulting</a>
                         </div>
-                    </div>
+                    </li>
+                    <li><a href="Staff_News.html">Staff News</a></li>
+                    <li><a href="Exploring_Boundless_Horizons.html" class="active">Blog</a></li>
+                    <li><a href="Archive_Gallery.html">Archives</a></li>
+                </ul>
 
-                    <a href="Exploring_Boundless_Horizons.html" class="nav-link-new">Blog</a>
-                    <a href="Staff_News.html" class="nav-link-new">Staff News</a>
-                    <a href="Archives_Gallery.html" class="nav-link-new">Archives</a>
-                </div>
+                <a href="Contact_Us.html" class="btn-cta">
+                    <i class="fas fa-paper-plane"></i> Contact
+                </a>
 
-                <!-- CTA -->
-                <div class="hidden lg:block">
-                    <a href="Contact_Form.html" class="btn-primary-pink">
-                        <span>Contact</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                    </a>
-                </div>
-
-                <!-- Burger -->
-                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" id="menuBtn" aria-label="Toggle menu">
-                    <div class="w-6 h-6 flex flex-col justify-center items-center gap-1.5">
-                        <span class="w-6 h-0.5 bg-gray-700 transition-all duration-300 menu-line-1"></span>
-                        <span class="w-6 h-0.5 bg-gray-700 transition-all duration-300 menu-line-2"></span>
-                        <span class="w-4 h-0.5 bg-gray-700 transition-all duration-300 menu-line-3 ml-auto"></span>
-                    </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <!-- ===== MOBILE MENU ===== -->
-    <div class="mobile-menu-panel lg:hidden" id="mobileMenu">
-        <div class="flex flex-col h-full">
-            <!-- Mobile Header -->
-            <div class="flex justify-between items-center p-6 border-b border-gray-100">
-                <a href="Home.html" class="flex items-center gap-3">
-                    <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="logo-img" style="height: 40px;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23e6007e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
-                    <span class="font-black text-xl text-gray-900">O'BRIAN</span>
-                </a>
-                <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" id="closeMenu" aria-label="Close menu">
-                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
+    <!-- ===== MOBILE MENU PANEL (premium, from Our_Work.html) ===== -->
+    <div class="mobile-menu-panel-premium" id="mobileMenu">
+        <div class="flex justify-between items-center p-4 border-b border-gray-100">
+            <a href="Home.html" class="flex items-center gap-3">
+                <img src="obrian-transparent-logo-4461219.webp" alt="O'Brian Group" class="h-8 w-auto" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ed008e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-family=%22Arial%22%3EO%3C/text%3E%3C/svg%3E'">
+                <span class="font-black text-xl text-[#231e1f]">O'BRIAN</span>
+            </a>
+            <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" id="closeMenu" aria-label="Close menu">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
 
-            <!-- Mobile Navigation Links -->
-            <div class="flex-1 overflow-y-auto py-6 px-6">
-                <div class="space-y-1">
-                    <a href="Home.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Home</a>
-                    <a href="About.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">About</a>
-                    <a href="Our_Work.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Our Work</a>
-                    <a href="Client_Experience.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Client Experience</a>
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+            <div class="space-y-1">
+                <a href="Home.html" class="mobile-link">Home</a>
+                <a href="About.html" class="mobile-link">About</a>
+                <a href="Our_Work.html" class="mobile-link">Our Work</a>
+                <a href="Client_Experience.html" class="mobile-link">Client Experience</a>
 
-                    <!-- Mobile Case Studies Accordion -->
-                    <div class="mobile-accordion">
-                        <button class="w-full flex justify-between items-center px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all" onclick="toggleAccordion('case-studies')">
-                            Case Studies
-                            <svg class="w-5 h-5 transition-transform duration-300" id="case-studies-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div id="case-studies" class="hidden pl-4 space-y-1 mt-1">
-                            <a href="Advertising_Case_Studies.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Advertising</a>
-                            <a href="Digital_Case_Studies.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Digital</a>
-                            <a href="Consulting_Case_Studies.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Consulting</a>
-                        </div>
-                    </div>
-
-                    <!-- Mobile Expertise Accordion -->
-                    <div class="mobile-accordion">
-                        <button class="w-full flex justify-between items-center px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all" onclick="toggleAccordion('expertise')">
-                            Our Expertise
-                            <svg class="w-5 h-5 transition-transform duration-300" id="expertise-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div id="expertise" class="hidden pl-4 space-y-1 mt-1">
-                            <a href="Advertising_Expertise.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Advertising</a>
-                            <a href="Digital_Expertise.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Digital</a>
-                            <a href="Consulting_Expertise.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#e6007e] transition-colors">Consulting</a>
-                        </div>
-                    </div>
-
-                    <a href="Exploring_Boundless_Horizons.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Blog</a>
-                    <a href="Staff_News.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Staff News</a>
-                    <a href="Archives_Gallery.html" class="block px-4 py-3 text-lg font-semibold text-gray-800 hover:text-[#e6007e] hover:bg-pink-50 rounded-xl transition-all">Archives</a>
+                <div class="mobile-dropdown-title">Case Studies</div>
+                <div class="mobile-dropdown-items">
+                    <a href="Adv_Case_Studies.html">Advertising</a>
+                    <a href="Digital_Case_Studies.html">Digital</a>
+                    <a href="Consulting_Case_Studies.html">Consulting</a>
                 </div>
-            </div>
 
-            <!-- Mobile CTA -->
-            <div class="p-6 border-t border-gray-100">
-                <a href="Contact_Form.html" class="flex items-center justify-center gap-2 w-full px-6 py-4 bg-gradient-to-r from-[#e6007e] to-[#ff1493] text-white font-bold rounded-xl hover:shadow-lg transition-all">
-                    Contact Us
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
-                </a>
+                <div class="mobile-dropdown-title">Expertise</div>
+                <div class="mobile-dropdown-items">
+                    <a href="Advertising_Expertise.html">Advertising</a>
+                    <a href="Digital_Expertise.html">Digital</a>
+                    <a href="Consulting_Expertise.html">Consulting</a>
+                </div>
+
+                <a href="Staff_News.html" class="mobile-link">Staff News</a>
+                <a href="Exploring_Boundless_Horizons.html" class="mobile-link" style="color:#ed008e; font-weight:700;">Blog</a>
+                <a href="Archive_Gallery.html" class="mobile-link">Archives</a>
             </div>
+        </div>
+
+        <div class="p-4 border-t border-gray-100">
+            <a href="Contact_Us.html" class="flex items-center justify-center gap-2 w-full px-6 py-4 bg-[#ed008e] text-white font-bold rounded-xl hover:shadow-lg transition-all">
+                Contact Us
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </a>
         </div>
     </div>
 
@@ -893,26 +939,26 @@
             <h2>Gallery</h2>
             <div class="slider-container" id="sliderContainer">
                 <div class="slider-track" id="sliderTrack">
-                    <div class="slider-slide"><img src="blog-post-.39.jpg" alt="Slide 1" /></div>
-                    <div class="slider-slide"><img src="blog-post-.362.jpg" alt="Slide 2" /></div>
-                    <div class="slider-slide"><img src="blog-post-.365.jpg" alt="Slide 3" /></div>
-                    <div class="slider-slide"><img src="blog-post-.36-1.jpg" alt="Slide 4" /></div>
-                    <div class="slider-slide"><img src="blog-post-.364.jpg" alt="Slide 5" /></div>
-                    <div class="slider-slide"><img src="blog-post-.367.jpg" alt="Slide 6" /></div>
-                    <div class="slider-slide"><img src="blog-post-.366.jpg" alt="Slide 7" /></div>
-                    <div class="slider-slide"><img src="blog-post-.368.jpg" alt="Slide 8" /></div>
-                    <div class="slider-slide"><img src="blog-post-.369.jpg" alt="Slide 9" /></div>
-                    <div class="slider-slide"><img src="blog-post-.31.jpg" alt="Slide 10" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-1.jpg" alt="Slide 11" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-2.jpg" alt="Slide 12" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-3.jpg" alt="Slide 13" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-4.jpg" alt="Slide 14" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01.jpg" alt="Slide 15" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-1.jpg" alt="Slide 16" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-2.jpg" alt="Slide 17" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-4.jpg" alt="Slide 18" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02.jpg" alt="Slide 19" /></div>
-                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.24-1.jpg" alt="Slide 20" /></div>
+                    <div class="slider-slide"><img src="blog-post-.39.jpeg" alt="Slide 1" /></div>
+                    <div class="slider-slide"><img src="blog-post-.362.jpeg" alt="Slide 2" /></div>
+                    <div class="slider-slide"><img src="blog-post-.365.jpeg" alt="Slide 3" /></div>
+                    <div class="slider-slide"><img src="blog-post-.36-1.jpeg" alt="Slide 4" /></div>
+                    <div class="slider-slide"><img src="blog-post-.364.jpeg" alt="Slide 5" /></div>
+                    <div class="slider-slide"><img src="blog-post-.367.jpeg" alt="Slide 6" /></div>
+                    <div class="slider-slide"><img src="blog-post-.366.jpeg" alt="Slide 7" /></div>
+                    <div class="slider-slide"><img src="blog-post-.368.jpeg" alt="Slide 8" /></div>
+                    <div class="slider-slide"><img src="blog-post-.369.jpeg" alt="Slide 9" /></div>
+                    <div class="slider-slide"><img src="blog-post-.31.jpeg" alt="Slide 10" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-1.jpeg" alt="Slide 11" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-2.jpeg" alt="Slide 12" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-3.jpeg" alt="Slide 13" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01-4.jpeg" alt="Slide 14" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.01.jpeg" alt="Slide 15" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-1.jpeg" alt="Slide 16" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-2.jpeg" alt="Slide 17" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02-4.jpeg" alt="Slide 18" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.02.jpeg" alt="Slide 19" /></div>
+                    <div class="slider-slide"><img src="whatsapp-image-2025-11-05-at-12.43.24-1.jpeg" alt="Slide 20" /></div>
                 </div>
                 <button class="slider-btn prev" onclick="moveSlider(-1)">‹</button>
                 <button class="slider-btn next" onclick="moveSlider(1)">›</button>
@@ -921,7 +967,7 @@
         </div>
     </section>
 
-    <!-- ===== BACK TO TOP BUTTON (RING PROGRESS) ===== -->
+    <!-- ===== BACK TO TOP BUTTON ===== -->
     <button class="back-to-top visible" id="backToTopBtn" aria-label="Back to top" title="Back to top" aria-hidden="false" tabindex="0">
         <svg class="btb-ring" viewBox="0 0 48 48" aria-hidden="true">
             <circle class="btb-ring-track" cx="24" cy="24" r="21"></circle>
@@ -983,130 +1029,141 @@
 
     <!-- ===== SCRIPTS ===== -->
     <script>
-        (function() {
-            const header = document.getElementById('mainHeader');
-
-            // ===== BACK TO TOP (with ring progress) =====
-            const backToTop = document.getElementById('backToTopBtn');
-            const ringProgress = backToTop ? backToTop.querySelector('.btb-ring-progress') : null;
-            const RING_RADIUS = 21;
-            const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ≈ 131.95
-
-            function updateBackToTop() {
-                if (!backToTop) return;
-
-                const scrollY = window.scrollY || window.pageYOffset || 0;
-                const docHeight = Math.max(
-                    document.documentElement.scrollHeight,
-                    document.body.scrollHeight
-                ) - window.innerHeight;
-                const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
-
-                if (scrollY > 400) {
-                    backToTop.classList.add('visible');
-                    backToTop.setAttribute('aria-hidden', 'false');
-                    backToTop.tabIndex = 0;
-                } else {
-                    backToTop.classList.remove('visible');
-                    backToTop.setAttribute('aria-hidden', 'true');
-                    backToTop.tabIndex = -1;
-                }
-
-                if (ringProgress) {
-                    ringProgress.style.strokeDasharray = RING_CIRCUMFERENCE;
-                    ringProgress.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - progress)).toFixed(2);
-                }
+        /* ===== PREMIUM HEADER SCRIPTS (from Our_Work.html) ===== */
+        (function () {
+            var header = document.getElementById('premiumHeader');
+            if (header) {
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 20) header.classList.add('scrolled');
+                    else header.classList.remove('scrolled');
+                }, { passive: true });
             }
 
-            function onScroll() {
-                if (window.scrollY > 20) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-                updateBackToTop();
+            var hamburger = document.getElementById('hamburger');
+            var mobileMenu = document.getElementById('mobileMenu');
+            var closeBtn = document.getElementById('closeMenu');
+
+            function closeMenu() {
+                if (hamburger) hamburger.classList.remove('active');
+                if (mobileMenu) mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+                document.body.classList.remove('menu-open');
             }
 
-            window.addEventListener('scroll', onScroll, { passive: true });
+            if (hamburger && mobileMenu && closeBtn) {
+                hamburger.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    mobileMenu.classList.toggle('open');
+                    var isOpen = mobileMenu.classList.contains('open');
+                    document.body.style.overflow = isOpen ? 'hidden' : '';
+                    document.body.classList.toggle('menu-open', isOpen);
+                });
 
-            if (backToTop) {
-                backToTop.addEventListener('click', function() {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                closeBtn.addEventListener('click', closeMenu);
+
+                mobileMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', closeMenu);
                 });
             }
 
-            // Initial state
-            onScroll();
-
-            // Mobile menu toggle
-            const menuBtn = document.getElementById('menuBtn');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const closeBtn = document.getElementById('closeMenu');
-
-            function openMenu() {
-                mobileMenu.classList.add('open');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeMenu() {
-                mobileMenu.classList.remove('open');
-                document.body.style.overflow = '';
-            }
-
-            if (menuBtn) menuBtn.addEventListener('click', openMenu);
-            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', closeMenu);
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) closeMenu();
             });
 
-            window.addEventListener('resize', function() {
-                if (window.innerWidth >= 1024) closeMenu();
-                updateBackToTop();
+            // Dropdown toggle: hover + click (desktop & touch)
+            document.querySelectorAll('.dropdown > a').forEach(function (dropdownToggle) {
+                dropdownToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var dropdown = dropdownToggle.closest('.dropdown');
+                    dropdown.classList.toggle('open');
+                    document.querySelectorAll('.dropdown.open').forEach(function (d) {
+                        if (d !== dropdown) d.classList.remove('open');
+                    });
+                });
             });
-
-            window.toggleAccordion = function(id) {
-                const panel = document.getElementById(id);
-                if (!panel) return;
-                const icon = document.getElementById(id + '-icon');
-                if (panel.classList.contains('hidden')) {
-                    panel.classList.remove('hidden');
-                    if (icon) icon.style.transform = 'rotate(180deg)';
-                } else {
-                    panel.classList.add('hidden');
-                    if (icon) icon.style.transform = 'rotate(0deg)';
-                }
-            };
         })();
 
-        // Slider functionality
-        let currentSlide = 0;
-        const track = document.getElementById('sliderTrack');
-        const slides = document.querySelectorAll('.slider-slide');
-        const dotsContainer = document.getElementById('sliderDots');
+        /* ===== BACK TO TOP BUTTON (with scroll-progress ring) ===== */
+        (function() {
+            var backToTopBtn = document.getElementById('backToTopBtn');
+            var ringBar = backToTopBtn ? backToTopBtn.querySelector('.btb-ring-progress') : null;
+            var RING_CIRCUMFERENCE = 2 * Math.PI * 21;
 
-        slides.forEach((_, index) => {
-            const dot = document.createElement('button');
-            dot.addEventListener('click', () => goToSlide(index));
+            if (ringBar) {
+                ringBar.style.strokeDasharray = RING_CIRCUMFERENCE;
+                ringBar.style.strokeDashoffset = RING_CIRCUMFERENCE;
+            }
+
+            var ticking = false;
+
+            function updateScrollUI() {
+                var scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+                var maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+                var progress = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
+
+                if (ringBar) {
+                    ringBar.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
+                }
+
+                if (backToTopBtn) {
+                    var show = scrollTop > 400;
+                    backToTopBtn.classList.toggle('visible', show);
+                    backToTopBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
+                    backToTopBtn.tabIndex = show ? 0 : -1;
+                }
+
+                ticking = false;
+            }
+
+            function requestScrollUI() {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(updateScrollUI);
+                }
+            }
+
+            window.addEventListener('scroll', requestScrollUI, { passive: true });
+            window.addEventListener('resize', requestScrollUI);
+            window.addEventListener('load', requestScrollUI);
+            updateScrollUI();
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    var headerEl = document.getElementById('premiumHeader');
+                    if (headerEl) headerEl.focus({ preventScroll: true });
+                });
+            }
+        })();
+
+        /* ===== SLIDER ===== */
+        var currentSlide = 0;
+        var track = document.getElementById('sliderTrack');
+        var slides = document.querySelectorAll('.slider-slide');
+        var dotsContainer = document.getElementById('sliderDots');
+
+        slides.forEach(function(_, index) {
+            var dot = document.createElement('button');
+            dot.addEventListener('click', function() { goToSlide(index); });
             dotsContainer.appendChild(dot);
         });
 
-        const dots = document.querySelectorAll('.slider-dots button');
+        var dots = document.querySelectorAll('.slider-dots button');
 
         function updateSlider() {
-            const slideWidth = slides[0].clientWidth;
-            track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
-            dots.forEach((dot, index) => {
+            var slideWidth = slides[0].clientWidth;
+            track.style.transform = 'translateX(-' + (currentSlide * slideWidth) + 'px)';
+            dots.forEach(function(dot, index) {
                 dot.classList.toggle('active', index === currentSlide);
             });
         }
 
-        function moveSlider(direction) {
+        window.moveSlider = function(direction) {
             currentSlide += direction;
             if (currentSlide < 0) currentSlide = slides.length - 1;
             if (currentSlide >= slides.length) currentSlide = 0;
             updateSlider();
-        }
+        };
 
         function goToSlide(index) {
             currentSlide = index;
