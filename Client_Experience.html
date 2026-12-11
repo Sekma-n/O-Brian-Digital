@@ -427,38 +427,74 @@
             position: relative;
         }
 
-        .hero-image-wrapper .laptop-container {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 20px;
-            padding: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
-            max-width: 100%;
-            transition: transform 0.6s ease;
-        }
-
-        .hero-image-wrapper .laptop-container:hover {
-            transform: translateY(-8px) scale(1.01);
-        }
-
-        /* ── YOUTUBE EMBED PLAYER ── */
-        .video-player-wrapper {
+        /* ===== HERO YOUTUBE THUMBNAIL ===== */
+        .hero-thumb-link {
             position: relative;
+            display: block;
             width: 100%;
             border-radius: 12px;
             overflow: hidden;
-            background: #000;
-            aspect-ratio: 16 / 9;
+            cursor: pointer;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+            transition: transform 0.6s ease;
         }
 
-        .video-player-wrapper iframe {
-            position: absolute;
-            inset: 0;
+        .hero-thumb-link:hover {
+            transform: translateY(-8px) scale(1.01);
+        }
+
+        .hero-thumb-link img {
             width: 100%;
-            height: 100%;
-            border: 0;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
             display: block;
-            border-radius: 12px;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-thumb-link:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-thumb-link .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(237, 0, 142, 0.9);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(237, 0, 142, 0.45);
+        }
+
+        .hero-thumb-link:hover .play-btn {
+            transform: translate(-50%, -50%) scale(1.12);
+            background: #ed008e;
+            box-shadow: 0 12px 40px rgba(237, 0, 142, 0.6);
+        }
+
+        .hero-thumb-link .play-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: #ffffff;
+            margin-left: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-thumb-link .play-btn {
+                width: 56px;
+                height: 56px;
+            }
+            .hero-thumb-link .play-btn svg {
+                width: 22px;
+                height: 22px;
+            }
         }
 
         /* ── Trust Bar ── */
@@ -1238,7 +1274,7 @@
             .hero-stats {
                 justify-content: center;
             }
-            .hero-image-wrapper .laptop-container {
+            .hero-thumb-link {
                 max-width: 80%;
                 margin: 0 auto;
             }
@@ -1280,7 +1316,7 @@
             .hero-stats .stat-number {
                 font-size: 1.8rem;
             }
-            .hero-image-wrapper .laptop-container {
+            .hero-thumb-link {
                 max-width: 100%;
             }
             .client-grid {
@@ -1459,7 +1495,7 @@
         </div>
     </div>
 
-    <!-- ===== HERO (with YouTube embed) ===== -->
+    <!-- ===== HERO (with YouTube thumbnail, image aligned side-by-side with text) ===== -->
     <header class="hero">
         <div class="container">
             <div class="hero-grid">
@@ -1490,18 +1526,24 @@
                     </div>
                 </div>
                 <div class="hero-image-wrapper">
-                    <div class="laptop-container">
-                        <div class="video-player-wrapper" id="heroVideoWrapper">
-                            <iframe
-                                src="https://www.youtube.com/embed/CY4c4JUsaRc?rel=0&modestbranding=1&playsinline=1"
-                                title="Client Experience video"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                loading="lazy"
-                            ></iframe>
-                        </div>
-                    </div>
+                    <a
+                        href="https://www.youtube.com/watch?v=VS9FbAnX3f0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hero-thumb-link"
+                        aria-label="Watch the O'Brian Group client experience video on YouTube"
+                    >
+                        <img
+                            alt="Episode Teaser"
+                            loading="lazy"
+                            onerror="this.src='https://img.youtube.com/vi/VS9FbAnX3f0/hqdefault.jpg'"
+                            src="https://img.youtube.com/vi/VS9FbAnX3f0/maxresdefault.jpg"
+                            class="loaded"
+                        >
+                        <span class="play-btn" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
